@@ -1,0 +1,43 @@
+class BankAccount {
+    private String name;
+    private double balance;
+
+    // Constructor
+    public BankAccount(String name, double balance) {
+        this.name = name;
+        this.balance = balance;
+    }
+
+    // Deposit method
+    public void deposit(double amount) {
+        balance += amount;
+        System.out.println("Deposited: " + amount);
+    }
+
+    // Withdraw method
+    public void withdraw(double amount) {
+        if (amount <= balance) {
+            balance -= amount;
+            System.out.println("Withdrawn: " + amount);
+        } else {
+            System.out.println("Insufficient balance!");
+        }
+    }
+
+    // Display method
+    public void display() {
+        System.out.println("Name: " + name);
+        System.out.println("Balance: " + balance);
+    }
+}
+
+public class SimpleBank {
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount("Manoghna", 5000);
+
+        acc.display();       // Show initial balance
+        acc.deposit(2000);   // Deposit money
+        acc.withdraw(1500);  // Withdraw money
+        acc.display();       // Show final balance
+    }
+}
